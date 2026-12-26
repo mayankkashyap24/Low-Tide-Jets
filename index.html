@@ -99,6 +99,13 @@ H      hide this</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+ const SUPABASE_URL = 'https://yiexaxpqcuvvswvooyoc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8vmkymLGzXs9qomHnUjdIA_t5j8lgIR';
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),R0=Math.random;let R=R0,$=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let cfg={sens:1,speed:.7,dmg:1,px:3,style:1,inv:false,vol:.6};try{Object.assign(cfg,JSON.parse(localStorage.getItem('cfg')))}catch(e){}
 let mp=null,me_id='',fired=0,msf=0,mtgt='',dn=0,by='',lastHit='';
