@@ -334,7 +334,123 @@ function demo(t,dt){me.o.visible=shade.visible=false;bots.forEach(b=>b.o.visible
  sky.position.copy(cam.position);far.position.set(cam.position.x,0,cam.position.z);seaT.offset.x+=dt*.02;draw()}
 $('mm').onclick=()=>{solo();theme(prof.m|0);fresh();bots.forEach(b=>{b.fall=0;spawn(b)});started=false;pause()};
 $('prf').onclick=()=>{$('stat').textContent=`Total kills ${prof.k}   Deaths ${prof.d}`;show('pro')};
-let lob=null;const AI=[...bots],go=$('play').onclick;let room=null;const ready=window.claude?window.claude.use('room').then(r=>room=r):Promise.resolve();
+let lob=null;const AI=[...bots],go=$('play').onclick;let me_id=null;
+
+let room={
+ async join(name){
+  const id=crypto.randomUUID();
+  me_id=id;
+
+  const ch=sb.channel(name,{
+   config:{
+    presence:{key:id},
+    broadcast:{self:false}
+   }
+  });
+
+  const states=new Map();
+  let onPeers=()=>{};
+  let lastSend=0;
+  let base={joining:true};
+
+  const notify=()=>{
+   onPeers({
+    peers:[...states.entries()].map(([peer,presence])=>({
+     peer,presence,sameTab:false
+    }))
+   });
+  };
+
+  const sync=()=>{
+   const current=ch.presenceState();
+
+   for(const [peer,entries] of Object.entries(current)){
+    states.set(peer,{
+     ...(states.get(peer)||{}),
+     ...(entries[0]||{})
+    });
+   }
+
+   for(const peer of [...states.keys()]){
+    if(!current[peer])states.delete(peer);
+   }
+
+   notify();
+  };
+
+  ch.on('presence',{event:'sync'},sync);
+  ch.on('presence',{event:'join'},sync);
+  ch.on('presence',{event:'leave'},sync);
+
+  ch.on('broadcast',{event:'state'},({payload})=>{
+   if(!payload||payload.peer===id)return;
+
+   states.set(payload.peer,{
+    ...(states.get(payload.peer)||{}),
+    ...(payload.data||{})
+   });
+
+   notify();
+  });
+
+  await new Promise((resolve,reject)=>{
+   let done=false;
+
+   ch.subscribe(status=>{
+    if(status==='SUBSCRIBED'&&!done){
+     done=true;
+     resolve();
+    }
+
+    if(
+     (status==='CHANNEL_ERROR'||status==='TIMED_OUT')
+     &&!done
+    ){
+     done=true;
+     reject(new Error('Room connection failed: '+status));
+    }
+   });
+  });
+
+  await ch.track(base);
+
+  if(Object.keys(ch.presenceState()).length>16){
+   await sb.removeChannel(ch);
+   throw new Error('Room is full (16 players maximum).');
+  }
+
+  return {
+   presence(data={}){
+    if(data.g){
+     const now=Date.now();
+
+     if(now-lastSend<50)return;
+     lastSend=now;
+
+     ch.send({
+      type:'broadcast',
+      event:'state',
+      payload:{peer:id,data}
+     }).catch(()=>{});
+    }else{
+     base={...base,...data};
+     ch.track(base).catch(()=>{});
+    }
+   },
+
+   onPeers(fn){
+    onPeers=fn;
+    sync();
+   },
+
+   leave(){
+    sb.removeChannel(ch);
+   }
+  };
+ }
+};
+
+const ready=Promise.resolve();
 function fresh(){kills=deaths=dead=end=0;lk=ld=0;if(chute)scene.remove(chute);reset();shots.forEach(s=>s.life=0)}
 function solo(){if(lob){lob.leave();lob=null;$('pre').hidden=false;$('lob').hidden=true}if(!mp)return;mp.leave();mp=null;bots.forEach(b=>scene.remove(b.o));bots.length=0;AI.forEach(b=>{scene.add(b.o);bots.push(b);spawn(b)});theme(prof.m|0);fresh()}
 $('play').onclick=()=>{solo();go()};$('res').onclick=go;$('new').onclick=()=>{fresh();bots.forEach(b=>{b.fall=0;spawn(b)});go()};$('mpb').onclick=()=>show('mpd');
