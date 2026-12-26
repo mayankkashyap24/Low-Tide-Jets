@@ -97,6 +97,7 @@ M/RMB  missile
 H      hide this</div>
 <div id="btns"><button id="bB" data-k="ShiftLeft">BOOST</button><button id="bM" data-k="KeyM">MSL</button><button id="bF" data-k="KeyF">GUN<br>AUTO</button><button id="bR">ROLL</button><button id="bV">VIEW</button><button id="bX" data-k="KeyX">BRAKE</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),R0=Math.random;let R=R0,$=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let cfg={sens:1,speed:.7,dmg:1,px:3,style:1,inv:false,vol:.6};try{Object.assign(cfg,JSON.parse(localStorage.getItem('cfg')))}catch(e){}
