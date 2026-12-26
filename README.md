@@ -69,6 +69,17 @@ Hosted on Cloudflare Pages.
 Actively developed. Features and gameplay may evolve over time.
 
 👨‍💻 Developer
+## 📸 Game Screenshots
+
+![Screenshot 1](Screenshot%202026-12-26%20214207.png)
+
+![Screenshot 2](Screenshot%202026-12-26%20214216.png)
+
+![Screenshot 3](Screenshot%202026-12-26%20214225.png)
+
+![Screenshot 4](Screenshot%202026-12-26%20214237.png)
+
+![Screenshot 5](Screenshot%202026-12-26%20214245.png)
 
 Created by [Mayank Kashyap](https://github.com/mayankkashyap24).
 
