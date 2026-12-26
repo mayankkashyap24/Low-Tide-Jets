@@ -334,7 +334,7 @@ function demo(t,dt){me.o.visible=shade.visible=false;bots.forEach(b=>b.o.visible
  sky.position.copy(cam.position);far.position.set(cam.position.x,0,cam.position.z);seaT.offset.x+=dt*.02;draw()}
 $('mm').onclick=()=>{solo();theme(prof.m|0);fresh();bots.forEach(b=>{b.fall=0;spawn(b)});started=false;pause()};
 $('prf').onclick=()=>{$('stat').textContent=`Total kills ${prof.k}   Deaths ${prof.d}`;show('pro')};
-let lob=null;const AI=[...bots],go=$('play').onclick;let me_id=null;
+let lob=null;const AI=[...bots],go=$('play').onclick;
 
 let room={
  async join(name){
