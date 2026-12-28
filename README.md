@@ -2,7 +2,7 @@
 
 A browser-based 3D jet combat game with online multiplayer.
 
-🌐 Play Online: https://low-tide-jets.pages.dev/
+🌐 Play Online: https://f53d42af.low-tide-jets.pages.dev/
 
 🎮 About
 
