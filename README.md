@@ -62,7 +62,7 @@ For multiplayer functionality, the Supabase project configuration must also be s
 
 Hosted on Cloudflare Pages.
 
-**Live Game:**[ https://low-tide-jets.pages.dev/](https://f53d42af.low-tide-jets.pages.dev/)
+**Live Game:** https://f53d42af.low-tide-jets.pages.dev/
 
 ## 📌 Project Status
 
